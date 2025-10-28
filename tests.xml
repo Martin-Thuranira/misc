@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root BTCPP_format="4">
+  <BehaviorTree ID="test_page_num">
+    <Sequence>
+      <ForceSuccess>
+        <Timeout msec="500">
+          <Repeat num_cycles="-1">
+            <PlayMotion page_num="27"/>
+          </Repeat>
+        </Timeout>
+      </ForceSuccess>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="test_walk">
+    <Sequence>
+      <ForceSuccess>
+        <Timeout msec="2000">
+          <Repeat num_cycles="-1">
+            <Twist x="0.5"
+                   y="0.0"
+                   yaw="0.0"/>
+          </Repeat>
+        </Timeout>
+      </ForceSuccess>
+      <ForceSuccess>
+        <Timeout msec="2000">
+          <Repeat num_cycles="-1">
+            <Twist x="0.0"
+                   y="0.0"
+                   yaw="0.3"/>
+          </Repeat>
+        </Timeout>
+      </ForceSuccess>
+      <ForceSuccess>
+        <Timeout msec="2000">
+          <Repeat num_cycles="-1">
+            <Twist x="0.5"
+                   y="0.0"
+                   yaw="0.0"/>
+          </Repeat>
+        </Timeout>
+      </ForceSuccess>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="test_walk_motion">
+    <Sequence>
+      <Sleep msec="5000"/>
+      <SubTree ID="test_walk"/>
+      <Sleep msec="1000"/>
+      <SubTree ID="test_page_num"/>
+    </Sequence>
+  </BehaviorTree>
+
+  <!-- Description of Node Models (used by Groot) -->
+  <TreeNodesModel>
+    <Action ID="PlayMotion"
+            editable="true">
+      <input_port name="page_num"
+                  default="27"/>
+    </Action>
+    <Action ID="Twist">
+      <input_port name="x"
+                  default="0.0"/>
+      <input_port name="y"
+                  default="0.0"/>
+      <input_port name="yaw"
+                  default="0.0"/>
+    </Action>
+  </TreeNodesModel>
+
+  
+  <BehaviorTree ID="CapsuleMotionSimple">
+    <Repeat num_cycles="-1">
+      <Sequence>
+        <!-- Wait 2 seconds for initialization -->
+        <Sleep msec="2000"/>
+        
+        <!-- Straight line forward (2 meters at 0.5 m/s = 4 seconds) -->
+        <ForceSuccess>
+          <Timeout msec="4000">
+            <Repeat num_cycles="-1">
+              <Twist x="0.5" y="0.0" yaw="0.0"/>
+            </Repeat>
+          </Timeout>
+        </ForceSuccess>
+        
+        <!-- Brief pause -->
+        <Sleep msec="500"/>
+        
+        <!-- First arc - clockwise half-circle -->
+        <!-- Linear speed: 0.52 m/s, Angular: -0.52 rad/s for ~6 seconds -->
+        <ForceSuccess>
+          <Timeout msec="6000">
+            <Repeat num_cycles="-1">
+              <Twist x="0.52" y="0.0" yaw="-0.52"/>
+            </Repeat>
+          </Timeout>
+        </ForceSuccess>
+        
+        <!-- Brief pause -->
+        <Sleep msec="500"/>
+        
+        <!-- Straight line backward -->
+        <ForceSuccess>
+          <Timeout msec="4000">
+            <Repeat num_cycles="-1">
+              <Twist x="-0.5" y="0.0" yaw="0.0"/>
+            </Repeat>
+          </Timeout>
+        </ForceSuccess>
+        
+        <!-- Brief pause -->
+        <Sleep msec="500"/>
+        
+        <!-- Second arc - counter-clockwise half-circle -->
+        <ForceSuccess>
+          <Timeout msec="6000">
+            <Repeat num_cycles="-1">
+              <Twist x="0.52" y="0.0" yaw="0.52"/>
+            </Repeat>
+          </Timeout>
+        </ForceSuccess>
+        
+        <!-- Brief pause before repeating -->
+        <Sleep msec="1000"/>
+      </Sequence>
+    </Repeat>
+  </BehaviorTree>
+
+  <!-- Node definitions for Groot -->
+  <TreeNodesModel>
+    <Action ID="Twist">
+      <input_port name="x" default="0.0"/>
+      <input_port name="y" default="0.0"/>
+      <input_port name="yaw" default="0.0"/>
+    </Action>
+  </TreeNodesModel>
+
+</root>
+
+</root>
